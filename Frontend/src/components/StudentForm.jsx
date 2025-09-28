@@ -1,10 +1,13 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 
 import "./StudentForm.css";
+import { StudentContext } from "../context/StudentDataProvider";
 
-const StudentForm = ({ students, setStudents }) => {
+const StudentForm = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+
+  const { students, setStudents } = useContext(StudentContext);
 
   const handleChange = (e) => {
     // console.log(e.target.id);

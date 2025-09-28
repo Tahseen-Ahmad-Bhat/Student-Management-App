@@ -1,36 +1,20 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 
 import "./App.css";
 import StudentForm from "./components/StudentForm.jsx";
 import StudentList from "./components/StudentList.jsx";
 import EditModal from "./components/EditModal.jsx";
+import { StudentContext } from "./context/StudentDataProvider.jsx";
 
 function App() {
-  const [students, setStudents] = useState([]);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [studentToEdit, setStudentToEdit] = useState(null);
-
-  console.log(studentToEdit);
+  const { isModalOpen } = useContext(StudentContext);
 
   return (
     <>
-      <StudentForm students={students} setStudents={setStudents} />
-      <StudentList
-        students={students}
-        setStudents={setStudents}
-        setStudentToEdit={setStudentToEdit}
-        setIsModalOpen={setIsModalOpen}
-      />
+      <StudentForm />
+      <StudentList />
 
-      {isModalOpen && (
-        <EditModal
-          setIsModalOpen={setIsModalOpen}
-          studentToEdit={studentToEdit}
-          setStudentToEdit={setStudentToEdit}
-          students={students}
-          setStudents={setStudents}
-        />
-      )}
+      {isModalOpen && <EditModal />}
     </>
   );
 }

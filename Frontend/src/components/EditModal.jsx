@@ -1,13 +1,16 @@
+import { useContext } from "react";
 import "./EditModal.css";
+import { StudentContext } from "../context/StudentDataProvider";
 
-const EditModal = ({
-  setIsModalOpen,
-  studentToEdit,
-  setStudentToEdit,
-  setStudents,
-  students,
-}) => {
-  console.log(studentToEdit);
+const EditModal = () => {
+  //  Consume Student context
+  const {
+    students,
+    setStudents,
+    setIsModalOpen,
+    studentToEdit,
+    setStudentToEdit,
+  } = useContext(StudentContext);
 
   const updateStudent = async () => {
     try {

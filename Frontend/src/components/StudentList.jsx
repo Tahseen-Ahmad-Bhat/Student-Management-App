@@ -1,14 +1,14 @@
-import React, { useEffect } from "react";
+import React, { useContext, useEffect } from "react";
 import { useState } from "react";
 import "./StudentList.css";
+import { StudentContext } from "../context/StudentDataProvider";
 
-const StudentList = ({
-  students,
-  setStudents,
-  setStudentToEdit,
-  setIsModalOpen,
-}) => {
+const StudentList = () => {
   const [notification, setNotification] = useState("");
+
+  // Consume Student Context
+  const { students, setStudents, setStudentToEdit, setIsModalOpen } =
+    useContext(StudentContext);
 
   const fetchStudents = async () => {
     try {
